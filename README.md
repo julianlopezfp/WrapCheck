@@ -16,3 +16,4 @@ El diagnóstico angular se mostrará por separado. No certifica la impresión, e
 - [Hitos y tareas](docs/BACKLOG.md)
 - [Seguimiento en GitHub](https://github.com/julianlopezfp/WrapCheck/milestones)
 - [Licencia MIT](LICENSE)
+- [Calendario de publicaciones en LinkedIn](docs/comunicacion/README.md)

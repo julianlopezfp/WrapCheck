@@ -25,3 +25,5 @@ Las cinco etapas funcionales del [MVP](MVP.md) se agrupan en cuatro hitos de seg
 
 - [WC-11 · Verificar el flujo completo](tasks/WC-11.md)
 - [WC-12 · Preparar la versión 0.1.0](tasks/WC-12.md)
+
+El [calendario de LinkedIn](comunicacion/README.md) relaciona cada tarea con una posible publicación.
