@@ -25,3 +25,9 @@ En **ladder** o escalera las barras son perpendiculares al eje. GS1 prefiere est
 La [página 462](https://ref.gs1.org/standards/genspecs/#page=462) relaciona diámetro y dimensión X, el ancho de un módulo básico. La tabla 6-1 marca 40 mm con asterisco para EAN-13, lo que exige girar. Para 60 mm indica X máxima de 0,330 mm. Con 95 módulos nominales sin zonas mudas, W = 31,35 mm y θ = 29,937°. La tabla 6-2 da 55 mm como diámetro mínimo para X = 0,300 mm.
 
 Los umbrales geométricos continuos no sustituyen los valores tabulados. Con W = 30 mm el diámetro debe superar 57,29578 mm aproximadamente para el ángulo. Evitar recomendar 57,30 mm como medida de producción porque apenas deja margen. No deducir la X real de una impresión ni aconsejar reducir el código sin revisar §5.12 según el entorno de lectura. El MVP enlazará las tablas sin interpolarlas ni afirmar conformidad dimensional.
+
+## Comprobación de la frontera · WC-01
+
+Para entradas positivas válidas, comparar W/D en radianes con π/6 antes de convertir a grados. Reservar la conversión para mostrar el resultado. En la prueba interna W = 10π y D = 60, el cociente coincide con π/6 en doble precisión, pero al convertirlo a grados puede aparecer 29,999999999999996. Comparar ese valor con 30 produciría una aprobación errónea. La igualdad aquí es la del modelo numérico. No se asigna una tolerancia física a GS1.
+
+Con W = 30 mm, los diámetros 57,29 y 57,30 mm producen respectivamente 30,00303° y 29,99779°. Ambos se verían como 30,00° con dos decimales. Mostrar la desigualdad y más cifras. Si la precisión de las medidas puede cambiar el resultado, recomendar comprobarlas antes de imprimir. Los ±0,2 mm del ensayo de PDF son un objetivo de prueba del software.

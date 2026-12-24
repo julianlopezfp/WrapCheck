@@ -6,6 +6,22 @@ Una persona que diseña etiquetas puede decidir si necesita girar el EAN-13 ante
 
 Una pantalla en español, cálculo local en el navegador, sin cuentas, servidores de aplicación, telemetría ni API externas. Ejemplos integrados. El MVP incluye entrada manual, importación de PDF, detección automática de EAN-13 y simulación de escáner. Se aplazan otros tipos de código y la validación completa de tamaños. No se ha elegido framework.
 
+## Contrato de entrada y resultado · WC-01
+
+Las tres vías aplican el mismo [criterio de curvatura](criterio.md) al mismo EAN-13. El diámetro exterior D se introduce a mano en mm. La orientación siempre describe las barras respecto al eje del envase una vez aplicada la etiqueta.
+
+| Vía | Cómo obtener el ancho final W | Qué debe confirmar la persona |
+|---|---|---|
+| Manual | Introducir en mm el ancho entre los bordes exteriores de las guardas, sin márgenes. | Medidas finales y orientación. Con solo medidas, la simulación usa un ejemplo identificado. |
+| PDF con medición manual | Seleccionar página y marcar los bordes exteriores perpendicularmente a las barras. | Escala de impresión o calibración con una longitud final conocida, puntos y orientación. |
+| PDF con detección | Elegir un candidato y revisar las guardas y la dirección propuestas. | Mismas comprobaciones que en PDF manual. Corregir los extremos si hace falta. Detectar las barras en la página no determina cómo se pegará la etiqueta. |
+
+Aplicar la escala una sola vez. Si una calibración ya representa el tamaño final, no volver a multiplicar por el porcentaje de impresión. El zoom de pantalla no cambia W. Una etiqueta de 30 mm al 90 % da 27 mm. Para D = 40 mm y barras paralelas, las tres vías deben dar 38,67° si el ancho final es 27 mm.
+
+Sin escala confirmada en PDF, selección inequívoca, diámetro válido u orientación conocida, retirar el resultado y pedir el dato pendiente. Al cambiar de archivo o página, descartar la selección anterior. Si falla la detección, permitir marcar las guardas. Si el PDF no se abre, conservar la vía manual.
+
+Con medidas válidas, mostrar el origen de W, medidas finales, orientación y acción. Para barras paralelas distinguir por debajo, en el límite y por encima de 30°. Para barras perpendiculares indicar que el criterio angular no se aplica al ancho. En geometrías no admitidas, como un cono o un código oblicuo, explicar la limitación sin emitir un diagnóstico. Una lectura digital o su ausencia nunca modifica la clasificación geométrica.
+
 ## Cinco etapas dentro de la versión 0.1
 
 1. **Cálculo y pruebas.** Separar la función geométrica de la interfaz. Admitir coma y punto decimal. Pedir corrección ante campos vacíos, valores no finitos o no positivos. En barras paralelas rechazar W ≥ πD por ocupar una vuelta completa o más. Retirar el resultado anterior al detectar errores.
@@ -17,7 +33,7 @@ Una pantalla en español, cálculo local en el navegador, sin cuentas, servidore
 La simulación supone una vista frontal centrada, proyección ortográfica e iluminación uniforme. Mostrar el resultado digital separado del criterio GS1. Una lectura simulada puede tener éxito aunque se excedan los 30°. No estima probabilidades de lectura física ni reproduce las ópticas de un dispositivo concreto.
 
 ## Revisión final
- Probar móvil, teclado, contraste y estados sin depender del color. Comprobar que cambiar de orientación conserva medidas y que la página funciona sin peticiones externas una vez cargada. Pedir a una persona de diseño que señale los extremos de W y explique qué haría con el primer ejemplo. Si incluye márgenes o interpreta el resultado como garantía, revisar la pantalla.
+Probar móvil, teclado, contraste y estados sin depender del color. Comprobar que cambiar de orientación conserva medidas y que la página funciona sin peticiones externas una vez cargada. Pedir a una persona de diseño que señale los extremos de W y explique qué haría con el primer ejemplo. Si incluye márgenes o interpreta el resultado como garantía, revisar la pantalla.
 
 ## Casos de aceptación
 
@@ -25,6 +41,7 @@ La simulación supone una vista frontal centrada, proyección ortográfica e ilu
 |---|---|---|---|
 | 30 | 40 | Paralelas | 42,97°, girar 90° |
 | 30 | 60 | Paralelas | 28,65°, cumple el criterio angular |
+| 30 | 57,29 | Paralelas | 30,00303°, superior por muy poco, girar |
 | 30 | 57,3 | Paralelas | 29,99779°, inferior por muy poco |
 | 10π | 60 | Paralelas | 30° exactos, caso de prueba interno, recomendar giro |
 | 30 | 40 | Perpendiculares | Escalera, sin cálculo angular |
