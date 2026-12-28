@@ -18,3 +18,4 @@ El diagnóstico angular se mostrará por separado. No certifica la impresión, e
 - [Licencia MIT](LICENSE)
 - [Calendario de publicaciones en LinkedIn](docs/comunicacion/README.md)
 - [Casos de referencia y etiquetas PDF de prueba](docs/datos/README.md)
+- [Procesamiento local y comparativa de bibliotecas](docs/arquitectura/README.md)
