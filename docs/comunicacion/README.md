@@ -1,6 +1,6 @@
 # Calendario de LinkedIn de WrapCheck
 
-Siete publicaciones propuestas y una opcional. LinkedIn confirmó la programación de P01 para el 28 de diciembre de 2026 a las 12:04 (Madrid). Falta verificar el enlace público. P02 a P08 siguen pendientes. Al revisar cada [hito](https://github.com/julianlopezfp/WrapCheck/milestones), elegir la historia que ya pueda demostrarse. Se pueden combinar piezas si cuentan el mismo aprendizaje. Publicar es opcional y no condiciona el cierre de las tareas.
+Siete publicaciones propuestas y una opcional. LinkedIn confirmó la programación de P01 para el 28 de diciembre de 2026 a las 12:04 (Madrid). Falta verificar el enlace público. P02 está lista para preparar con el cierre de M0. P03 a P08 siguen pendientes. Al revisar cada [hito](https://github.com/julianlopezfp/WrapCheck/milestones), elegir la historia que ya pueda demostrarse. Se pueden combinar piezas si cuentan el mismo aprendizaje. Publicar es opcional y no condiciona el cierre de las tareas.
 
 La serie sigue una etiqueta ficticia con un EAN-13 de 30 mm de ancho sobre dos envases de 40 y 60 mm de diámetro. Así se puede comparar el mismo diseño desde el primer boceto hasta la prueba del MVP.
 

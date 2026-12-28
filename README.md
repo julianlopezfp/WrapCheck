@@ -1,6 +1,6 @@
 # WrapCheck
 
-¿Conviene girar el EAN-13 antes de imprimir la etiqueta de una botella? WrapCheck ayudará a quien prepara el diseño a comparar dos orientaciones sobre un cilindro circular recto. El proyecto está en fase de definición.
+¿Conviene girar el EAN-13 antes de imprimir la etiqueta de una botella? WrapCheck ayudará a quien prepara el diseño a comparar dos orientaciones sobre un cilindro circular recto. El diseño del MVP está definido. El [prototipo interactivo](docs/diseno/README.md) permite explorar las dos orientaciones antes de implementar el motor definitivo.
 
 Imagina una lata de pie. Con las barras verticales, las primeras y las últimas pueden quedar ocultas a los lados. Si giras el código 90°, las barras quedan horizontales y la secuencia se lee de arriba abajo o de abajo arriba. La curva puede ocultar parte de la longitud de las barras, pero ya no envuelve la secuencia.
 
