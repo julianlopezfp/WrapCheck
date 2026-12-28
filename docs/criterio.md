@@ -31,3 +31,11 @@ Los umbrales geométricos continuos no sustituyen los valores tabulados. Con W =
 Para entradas positivas válidas, comparar W/D en radianes con π/6 antes de convertir a grados. Reservar la conversión para mostrar el resultado. En la prueba interna W = 10π y D = 60, el cociente coincide con π/6 en doble precisión, pero al convertirlo a grados puede aparecer 29,999999999999996. Comparar ese valor con 30 produciría una aprobación errónea. La igualdad aquí es la del modelo numérico. No se asigna una tolerancia física a GS1.
 
 Con W = 30 mm, los diámetros 57,29 y 57,30 mm producen respectivamente 30,00303° y 29,99779°. Ambos se verían como 30,00° con dos decimales. Mostrar la desigualdad y más cifras. Si la precisión de las medidas puede cambiar el resultado, recomendar comprobarlas antes de imprimir. Los ±0,2 mm del ensayo de PDF son un objetivo de prueba del software.
+
+## Contrato del motor · WC-05
+
+[Evaluar la curvatura](../src/curvatura.mjs) mediante `evaluarCurvatura({ ancho_mm, diametro_mm, barras })`. Las medidas finales admiten números positivos finitos o texto decimal con coma o punto, sin unidades ni separadores de miles. El valor de `barras` debe ser `paralelas` o `perpendiculares`. El llamador confirma que se trata de un cilindro circular recto y aplica previamente la escala.
+
+La propiedad `valido` indica si la entrada se puede evaluar. Un ángulo superior a 30° sigue siendo un cálculo válido. El campo `resultado` utiliza los identificadores del [CSV](datos/casos.csv). Los resultados válidos incluyen las medidas normalizadas. Se devuelve `grados: null` ante un error o en escalera. El campo `mensaje` explica la acción recomendada.
+
+Para la igualdad en radianes se devuelve exactamente 30°. En los demás casos se conserva la conversión sin redondeo de presentación. La interfaz debe usar `resultado` para decidir qué mostrar, aunque dos cifras visibles coincidan. El motor desconoce el giro de la cámara, la lectura digital y los archivos PDF.

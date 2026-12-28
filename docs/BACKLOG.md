@@ -4,7 +4,7 @@ Las cinco etapas funcionales del [MVP](MVP.md) se agrupan en cuatro hitos de seg
 
 ## M0 · Contrato del producto
 
-Completado el 28 de diciembre de 2026. El [diseño aprobado](diseno/README.md) sirve de referencia para WC-07 a WC-10. El siguiente paso es WC-05.
+Completado el 28 de diciembre de 2026. El [diseño aprobado](diseno/README.md) sirve de referencia para WC-07 a WC-10.
 
 - [WC-01 · Revisar el alcance y las reglas de curvatura](tasks/WC-01.md)
 - [WC-02 · Definir casos de referencia](tasks/WC-02.md)
@@ -12,6 +12,8 @@ Completado el 28 de diciembre de 2026. El [diseño aprobado](diseno/README.md) s
 - [WC-04 · Diseñar el recorrido de revisión](tasks/WC-04.md)
 
 ## M1 · Motor verificable
+
+WC-05 completada el 28 de diciembre de 2026 con 22 pruebas locales. WC-06 revisará la cobertura y automatizará la ejecución en GitHub Actions.
 
 - [WC-05 · Implementar el cálculo angular](tasks/WC-05.md)
 - [WC-06 · Automatizar las pruebas geométricas](tasks/WC-06.md)
