@@ -50,3 +50,48 @@ test("La vuelta completa solo restringe el ancho circunferencial", () => {
   assert.equal(evaluarCurvatura(entrada).resultado, "vuelta_completa");
   assert.equal(evaluarCurvatura({ ...entrada, barras: "perpendiculares" }).resultado, "escalera");
 });
+
+test("Una proporción que se reduce a cero no da un falso cumplimiento", () => {
+  const r = evaluarCurvatura({ ...base, ancho_mm: Number.MIN_VALUE });
+  assert.equal(r.valido, false);
+  assert.equal(r.resultado, "fuera_de_alcance");
+  assert.equal(r.grados, null);
+});
+
+test("En escalera también se validan las medidas antes de descartar el ángulo", () => {
+  const escalera = { ...base, barras: "perpendiculares" };
+  for (const valor of [0, -1, "", NaN, Infinity, "3,2.1"]) {
+    assert.equal(evaluarCurvatura({ ...escalera, diametro_mm: valor }).resultado, "error_diametro");
+    assert.equal(evaluarCurvatura({ ...escalera, ancho_mm: valor }).resultado, "error_ancho");
+  }
+});
+
+test("El mismo cociente conserva el diagnóstico al escalar las medidas", () => {
+  const referencia = evaluarCurvatura(base);
+  for (const factor of [0.5, 2, 10]) {
+    const r = evaluarCurvatura({ ...base, ancho_mm: 30 * factor, diametro_mm: 40 * factor });
+    assert.equal(r.resultado, referencia.resultado);
+    assert.equal(r.grados, referencia.grados);
+  }
+});
+
+test("Los dos casos próximos que se muestran como 30,00° exigen decisiones opuestas", () => {
+  const evaluar = diametro_mm => evaluarCurvatura({ ...base, diametro_mm });
+  const a = evaluar("57,29");
+  const b = evaluar("57.30");
+  assert.equal(a.grados.toFixed(2), "30.00");
+  assert.equal(b.grados.toFixed(2), "30.00");
+  assert.equal(a.resultado, "superior");
+  assert.equal(b.resultado, "inferior");
+});
+
+test("Una entrada incompleta no devuelve medidas ni un diagnóstico anterior", () => {
+  const anterior = evaluarCurvatura(base);
+  for (const barras of [undefined, null, " ", "oblicuas"]) {
+    const r = evaluarCurvatura({ ...base, barras });
+    assert.equal(r.valido, false);
+    assert.equal(r.grados, null);
+    assert.equal(r.medidas, undefined);
+  }
+  assert.equal(anterior.resultado, "superior");
+});
