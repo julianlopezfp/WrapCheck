@@ -13,7 +13,7 @@ Completado el 28 de diciembre de 2026. El [diseño aprobado](diseno/README.md) s
 
 ## M1 · Motor verificable
 
-WC-05 completada el 28 de diciembre de 2026 con 22 pruebas locales. WC-06 revisará la cobertura y automatizará la ejecución en GitHub Actions.
+Completado el 30 de diciembre de 2026. Las [27 pruebas del motor](tasks/WC-06.md) pasaron en local y en GitHub Actions. La integración con el comparador corresponde a WC-07.
 
 - [WC-05 · Implementar el cálculo angular](tasks/WC-05.md)
 - [WC-06 · Automatizar las pruebas geométricas](tasks/WC-06.md)

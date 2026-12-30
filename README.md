@@ -12,6 +12,8 @@ El diagnóstico angular se mostrará por separado. No certifica la impresión, e
 
 ## Probar el motor
 
+[GitHub Actions](https://github.com/julianlopezfp/WrapCheck/actions/workflows/engine.yml) verifica las pruebas del motor en cada cambio de main y en las solicitudes de incorporación. Para reproducir el informe de cobertura, ejecutar `node --test --experimental-test-coverage test/curvatura.test.mjs` desde la raíz.
+
 Desde la raíz del repositorio con Node.js 24, ejecutar `node --test test/curvatura.test.mjs`. No requiere instalación de paquetes. Para calcular un caso desde la consola:
 
 ~~~sh

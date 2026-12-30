@@ -5,9 +5,9 @@
 | Pieza | Estado | Fecha y hora de Madrid | Evidencia |
 |---|---|---|---|
 | P01 | Publicada | 28/12/2026 · 12:04 programada | [Presentación en LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7543270527855939584/) · [WC-01](../tasks/WC-01.md) |
-| P02 | Programada | 29/12/2026 · 12:38 | Dos imágenes con texto alternativo. Se verificaron la [medición](../datos/README.md), el [ajuste de guardas](../diseno/README.md) y el formato guardado. Añadir el enlace cuando se publique. |
+| P02 | Programación confirmada, enlace público pendiente | 29/12/2026 · 12:38 | Dos imágenes con texto alternativo. Se verificaron la [medición](../datos/README.md), el [ajuste de guardas](../diseno/README.md) y el formato guardado. Añadir el enlace cuando se publique. |
 
-P03 queda pendiente de WC-06 y de las pruebas del motor en M1. P04 a P08 siguen sin fecha. Al revisar cada [hito](https://github.com/julianlopezfp/WrapCheck/milestones), elegir la historia que ya pueda demostrarse. Se pueden combinar piezas si cuentan el mismo aprendizaje. Publicar es opcional y no condiciona el cierre de las tareas.
+P03 está lista para preparar con el cierre de M1 y la [ejecución de las 27 pruebas](https://github.com/julianlopezfp/WrapCheck/actions/runs/52721074557). P04 a P08 siguen sin fecha. Al revisar cada [hito](https://github.com/julianlopezfp/WrapCheck/milestones), elegir la historia que ya pueda demostrarse. Se pueden combinar piezas si cuentan el mismo aprendizaje. Publicar es opcional y no condiciona el cierre de las tareas.
 
 La serie sigue una etiqueta ficticia con un EAN-13 de 30 mm de ancho sobre dos envases de 40 y 60 mm de diámetro. Así se puede comparar el mismo diseño desde el primer boceto hasta la prueba del MVP.
 
